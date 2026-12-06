@@ -3,7 +3,7 @@
   "baseBranch": "main",
   "access": "restricted",
   "format": "auto",
-  "changelog": "@changesets/cli/changelog",
+  "changelog": ["@changesets/changelog-github", { "repo": "kevinashworth/make-bookmarklet" }],
   "commit": false,
   "ignore": [],
   "privatePackages": { "version": true, "tag": true },
