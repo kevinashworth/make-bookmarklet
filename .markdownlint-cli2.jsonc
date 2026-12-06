@@ -3,7 +3,10 @@
     "MD004": {
       "style": "consistent"
     },
-    "MD013": false
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    }
   },
-  "ignores": ["CHANGELOG.md", "NOTE-TO-SELF.md"]
+  "ignores": ["NOTE-TO-SELF.md"]
 }
