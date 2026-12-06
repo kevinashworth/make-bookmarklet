@@ -30,6 +30,12 @@
 - proper YAML syntax ([afa34e5](https://github.com/kevinashworth/make-bookmarklet/commit/afa34e50e9c6e5759c7fcaf50ef42aa29fa8e65b))
 - update permissions for CI jobs in workflow ([aa37ff6](https://github.com/kevinashworth/make-bookmarklet/commit/aa37ff6af82edd62650ff797fdf101688e737b54))
 
+## 2.1.5
+
+### Patch Changes
+
+- 9d5ec48: chore(deps): bump katex, cross-spawn, re2js for dependabot alerts; cooldown ncu, as well
+
 ## 2.1.4
 
 ### Patch Changes
