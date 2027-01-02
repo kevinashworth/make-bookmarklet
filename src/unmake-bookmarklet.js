@@ -98,8 +98,16 @@ export default async function unmakeBookmarklet() {
   }
 }
 
-// Only execute when run directly
-const _scriptResolved = process.argv[1] ? path.resolve(process.argv[1]) : undefined;
-if (fileURLToPath(import.meta.url) === _scriptResolved) {
+function resolveRealPath(targetPath) {
+  try {
+    return fs.realpathSync(targetPath);
+  } catch {
+    return path.resolve(targetPath);
+  }
+}
+
+// Only execute when run directly (resolve symlinks for npx / npm bin / global installs)
+const _scriptResolved = process.argv[1] ? resolveRealPath(process.argv[1]) : undefined;
+if (resolveRealPath(fileURLToPath(import.meta.url)) === _scriptResolved) {
   unmakeBookmarklet();
 }
