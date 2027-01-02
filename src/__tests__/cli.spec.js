@@ -1,5 +1,6 @@
 import { execa } from 'execa';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { test, expect } from 'vitest';
 
@@ -48,4 +49,28 @@ test('unmake-bookmarklet runs with absolute script path', async () => {
   const script = path.resolve('src/unmake-bookmarklet.js');
   const { stdout } = await execa('node', [script, 'examples/bookmarklets/b1.js']);
   expect(stdout).toContain('earningsList_rppDD');
+});
+
+test('make-bookmarklet produces output when run through a symlink', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'make-bookmarklet-bin-'));
+  const symlinkPath = path.join(tmpDir, 'make-bookmarklet.js');
+  try {
+    fs.symlinkSync(path.resolve('src/make-bookmarklet.js'), symlinkPath);
+    const { stdout } = await execa('node', [symlinkPath, fixturePath, '--no-clipboard']);
+    expect(stdout.trim().startsWith('javascript:')).toBe(true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('unmake-bookmarklet produces output when run through a symlink', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'unmake-bookmarklet-bin-'));
+  const symlinkPath = path.join(tmpDir, 'unmake-bookmarklet.js');
+  try {
+    fs.symlinkSync(path.resolve('src/unmake-bookmarklet.js'), symlinkPath);
+    const { stdout } = await execa('node', [symlinkPath, 'examples/bookmarklets/b1.js', '--no-clipboard']);
+    expect(stdout).toContain('earningsList_rppDD');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
